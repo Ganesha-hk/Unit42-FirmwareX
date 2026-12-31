@@ -1,12 +1,19 @@
 # Unit42 FirmwareX
 
+> [!WARNING]
+> **STRICTLY FOR AUTHORIZED PURPOSES AND SIMULATED LAB TESTING ONLY.** FirmwareX is a self-contained security research tool for analyzing offline firmware image files inside an isolated lab environment. Never use it against live devices, networks, or third-party systems without explicit permission.
+
 FirmwareX is a self-hosted workspace for inspecting embedded Linux firmware images. Upload an image, inspect its extracted files and binary protections, run supported checks, and review findings with their evidence.
 
 It analyzes **firmware files**, not live routers or third-party networks. The current deployment is intended for a trusted internal team on a dedicated Linux host. It is not yet a complete multi-tenant production service.
 
-## Authorized testing only
+## ⚠️ Disclaimer — Authorized Purposes & Simulated Lab Use Only
 
-FirmwareX is intended only for educational testing, security research and **authorized firmware analysis**. Use it only with public open-source firmware whose licence permits your intended use, or controlled test fixtures you own or are authorized to analyze. Public availability alone does not grant permission for every use.
+**Read before use.** FirmwareX is an educational and research workspace built for **simulated firmware assessments in a controlled lab**, not for attacking or evaluating live infrastructure.
+
+- **Authorized purposes only:** Use FirmwareX **solely for lawful, educational, and explicitly authorized security research**. All firmware analysis and assessment workflows described here must be conducted in your own isolated lab (dedicated Linux host, Docker Engine, or a disposable VM).
+- **Simulated / offline firmware analysis only:** FirmwareX analyzes **firmware image files**, not live routers or third-party networks. All assessments shown in the documentation and reports (for example OpenWrt 24.10.4 and 18.06.5 images) are **simulated lab exercises on offline firmware images** run in isolated containers with external network access disabled during analysis. Findings are static/emulation candidates from a test lab, not proof that a physical device is vulnerable or secure.
+- **Only test what you own or are permitted to test:** Use it only with public open-source firmware whose licence permits your intended use, or controlled test fixtures you own or are explicitly authorized to analyze. Public availability alone does not grant permission for every use.
 
 Do not use this project to damage devices, modify third-party systems, access networks without permission, or conduct malicious activity. The documented workflow analyzes image files in isolated containers; it does not flash a device or intentionally alter the original source image. This is a design intention, not a guarantee that running the software is risk-free. Keep backups and use an isolated test environment.
 
