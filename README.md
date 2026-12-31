@@ -45,7 +45,7 @@ cd Unit42-FirmwareX
 sh scripts/start.sh
 ```
 
-The repository is private unless its owner changes visibility; cloning requires access. The first run builds the native, QEMU, pipeline and API images in dependency order. It generates private credentials, starts PostgreSQL and Redis, applies database migrations and waits for the API to respond.
+The project source is available at the GitHub URL above. This archive can also be extracted and started locally without cloning. The first run builds the native, QEMU, pipeline and API images in dependency order. It generates private credentials, starts PostgreSQL and Redis, applies database migrations and waits for the API to respond.
 
 Open **http://127.0.0.1:8000/** on the same machine.
 

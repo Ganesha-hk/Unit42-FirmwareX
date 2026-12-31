@@ -23,15 +23,17 @@ for dockerfile in (root / 'infra/images').rglob('*Dockerfile'):
                 if not (root / source).exists():
                     errors.append(f'{dockerfile.relative_to(root)} requires missing {source}')
 if not shutil.which('docker'):
-    errors.append('Install Docker Engine and the Compose v2 plugin.')
+    errors.append('Install Docker Engine and the Compose v2 plugin: https://docs.docker.com/engine/install/ubuntu/')
 else:
     for args, message in [(['docker', 'compose', 'version'], 'Docker Compose v2 is unavailable.'),
-                          (['docker', 'info'], 'Docker is unavailable or this user lacks permission.')]:
+                          (['docker', 'info'], 'Docker is unavailable or this user lacks permission. Check that Docker is running and docker info works as your normal user.')]:
         try:
             result = subprocess.run(args, capture_output=True, timeout=20)
             if result.returncode:
                 errors.append(message)
         except subprocess.TimeoutExpired:
+            errors.append(message)
+        except OSError:
             errors.append(message)
 print('Checkout:', root)
 print('Host:', platform.system(), platform.machine())
